@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>iStore Rp | Apple e Importados em Ribeirão Preto</title>
+  <meta name="description" content="iStore Rp Apple e Importados em Ribeirão Preto. iPhones Novos Lacrados com 1 ano de garantia Apple, MacBooks e Seminovos Certificados com Nota Fiscal." />
+  <style>
+    :root {
+      --bg-void: #050608;
+      --bg-surface: #0c0e14;
+      --bg-card: #12151f;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(56, 189, 248, 0.35);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-indigo: #6366f1;
+      --accent-green: #22c55e;
+      --titanium-gradient: linear-gradient(135deg, #ffffff 0%, #cbd5e1 45%, #64748b 100%);
+      --card-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-void);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #111827 0%, var(--bg-void) 60%);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* INTRO CINEMATOGRÁFICA */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #0f172a 0%, #030406 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.65s ease;
+    }
+
+    #intro-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-orbit-wrap {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+      perspective: 800px;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      border-top-color: var(--accent-blue);
+      border-right-color: rgba(99, 102, 241, 0.5);
+      animation: spin3d 2.4s linear infinite;
+    }
+
+    .orbit-ring:nth-child(2) {
+      inset: 14px;
+      border-top-color: #e2e8f0;
+      border-left-color: rgba(56, 189, 248, 0.4);
+      animation: spin3dReverse 1.9s linear infinite;
+    }
+
+    .orbit-ring:nth-child(3) {
+      inset: 28px;
+      border-bottom-color: var(--accent-indigo);
+      animation: spin3d 3s linear infinite;
+    }
+
+    @keyframes spin3d {
+      0% { transform: rotateX(55deg) rotateY(15deg) rotateZ(0deg); }
+      100% { transform: rotateX(55deg) rotateY(15deg) rotateZ(360deg); }
+    }
+
+    @keyframes spin3dReverse {
+      0% { transform: rotateX(-55deg) rotateY(-20deg) rotateZ(360deg); }
+      100% { transform: rotateX(-55deg) rotateY(-20deg) rotateZ(0deg); }
+    }
+
+    .intro-badge {
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #1e293b, #090d16);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .intro-badge span {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.03em;
+      background: var(--titanium-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .intro-badge small {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      color: var(--accent-blue);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .intro-label {
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .intro-bar-track {
+      width: min(260px, 80vw);
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .intro-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-blue), #a5b4fc);
+      border-radius: 999px;
+      transition: width 0.12s linear;
+    }
+
+    .intro-percent {
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    .intro-skip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .intro-skip:hover {
+      color: #fff;
+      border-color: var(--border-glow);
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 6, 8, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #1e293b, #0b0f19);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--accent-blue);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .btn-wpp-nav {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #031509 !important;
+      font-weight: 700 !important;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem !important;
+      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.28);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-wpp-nav:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(34, 197, 94, 0.4);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* HERO 3D */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      padding: 48px 0 64px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #bae6fd;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 10px var(--accent-green);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      background: var(--titanium-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #f8fafc;
+      color: #050608;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 14px 26px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-glow);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 1.15rem;
+      color: #fff;
+    }
+
+    .trust-item span {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* PALCO 3D INTERATIVO */
+    .stage-wrap {
+      perspective: 1100px;
+    }
+
+    .stage-card {
+      background: linear-gradient(160deg, rgba(30, 41, 59, 0.55) 0%, rgba(12, 14, 20, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--card-shadow);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-glow {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.25), transparent 70%);
+      top: -40px;
+      right: -40px;
+      pointer-events: none;
+    }
+
+    .stage-visual {
+      height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateZ(30px);
+      animation: floatDevice 4.5s ease-in-out infinite;
+    }
+
+    @keyframes floatDevice {
+      0%, 100% { transform: translateY(0px) translateZ(30px); }
+      50% { transform: translateY(-10px) translateZ(30px); }
+    }
+
+    .stage-info {
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .stage-info h3 {
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    .stage-info p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 6px;
+      border-radius: 14px;
+    }
+
+    .stage-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 9px 8px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .stage-tab.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    /* SEÇÕES */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      color: var(--accent-blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    /* CARROSSEL AUTOMÁTICO DE DESTAQUES */
+    .carousel-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      padding: 24px;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 12px;
+    }
+
+    .slide-art {
+      background: radial-gradient(circle at center, rgba(56, 189, 248, 0.14), rgba(15, 23, 42, 0.6));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-blue);
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .slide-content h3 {
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+    }
+
+    .slide-content p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .c-dot {
+      width: 26px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .c-dot.active {
+      width: 42px;
+      background: var(--accent-blue);
+    }
+
+    .carousel-arrows {
+      display: flex;
+      gap: 10px;
+    }
+
+    .c-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .c-arrow:hover {
+      border-color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.15);
+    }
+
+    /* CATÁLOGO COMPLETO */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: #f8fafc;
+      color: #050608;
+      border-color: #f8fafc;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.28s ease, border-color 0.28s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-glow);
+    }
+
+    .product-art {
+      height: 170px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #171c2b, #0b0e14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .product-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .product-card h4 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .product-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .btn-card-wpp {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 12px;
+      border-radius: 12px;
+      transition: 0.2s;
+    }
+
+    .btn-card-wpp:hover {
+      background: #22c55e;
+      color: #031509;
+    }
+
+    /* AVALIAÇÕES & LOCALIZAÇÃO */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+
+    .review-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .stars {
+      color: #facc15;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .review-card p {
+      color: #e2e8f0;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .review-card strong {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .location-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .location-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin: 18px 0 24px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .location-list strong {
+      color: #fff;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 260px;
+      border: 0;
+      border-radius: 18px;
+      filter: invert(90%) hue-rotate(180deg) contrast(95%);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+    }
+
+    /* RESPONSIVO MOBILE */
+    @media (max-width: 880px) {
+      .hero,
+      .carousel-slide,
+      .location-card {
+        grid-template-columns: 1fr;
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 67px;
+        left: 0;
+        right: 0;
+        background: #090b10;
+        flex-direction: column;
+        padding: 20px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA DE ABERTURA CINEMATOGRÁFICA -->
+  <div id="intro-screen" aria-label="Tela de abertura">
+    <div class="intro-orbit-wrap">
+      <div class="orbit-ring"></div>
+      <div class="orbit-ring"></div>
+      <div class="orbit-ring"></div>
+      <div class="intro-badge">
+        <span>iStore</span>
+        <small>RP</small>
+      </div>
+    </div>
+    <div class="intro-label">Iniciando iStore Rp</div>
+    <div class="intro-bar-track">
+      <div class="intro-bar-fill" id="intro-fill"></div>
+    </div>
+    <div class="intro-percent" id="intro-percent">0%</div>
+    <button type="button" class="intro-skip" id="intro-skip">Entrar agora</button>
+  </div>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <div class="nav-inner">
+      <a href="#topo" class="brand">
+        <div class="brand-icon">iS</div>
+        <div class="brand-text">
+          <strong>iStore Rp</strong>
+          <span>Apple &amp; Importados • Ribeirão Preto</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#destaques">Destaques</a>
+        <a href="#catalogo">Catálogo Completo</a>
+        <a href="#avaliacoes">Avaliações 5,0 ★</a>
+        <a href="#localizacao">Endereço</a>
+        <a href="https://wa.me/5516981988044?text=Ol%C3%A1%20iStore%20Rp!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20atendimento." target="_blank" rel="noopener" class="btn-wpp-nav">WhatsApp (16) 98198-8044</a>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO SECTION -->
+    <div class="container">
+      <section class="hero">
+        <div>
+          <div class="pill-status">
+            <span class="dot-live"></span>
+            Nota 5,0 ★ (221 avaliações no Google) • Nova Aliança
+          </div>
+          <h1>Tecnologia Apple com procedência e garantia real.</h1>
+          <p>Há 5 anos em Ribeirão Preto entregando iPhones novos lacrados com 1 ano de garantia oficial Apple, MacBooks de alta performance e seminovos certificados com Nota Fiscal no seu nome.</p>
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn-primary">Explorar Catálogo</a>
+            <a href="https://wa.me/5516981988044?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20os%20modelos%20dispon%C3%ADveis%20na%20iStore%20Rp." target="_blank" rel="noopener" class="btn-secondary">Falar com Especialista</a>
+          </div>
+          <div class="trust-strip">
+            <div class="trust-item">
+              <strong>5 Anos</strong>
+              <span>Mercado em Ribeirão Preto</span>
+            </div>
+            <div class="trust-item">
+              <strong>1 Ano Apple</strong>
+              <span>Aparelhos novos lacrados</span>
+            </div>
+            <div class="trust-item">
+              <strong>Nota Fiscal</strong>
+              <span>Emitida em seu nome</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PALCO 3D INTERATIVO -->
+        <div class="stage-wrap">
+          <div class="stage-card" id="stage-card">
+            <div class="stage-glow"></div>
+            <div class="stage-visual" id="stage-visual"></div>
+            <div class="stage-info">
+              <h3 id="stage-title">iPhone 16 Pro Max Titanium</h3>
+              <p id="stage-desc">Chip A18 Pro • Estrutura em Titânio • Lacrado 1 Ano Apple</p>
+              <div class="stage-tabs">
+                <button type="button" class="stage-tab active" data-stage="0">iPhone 16 Pro</button>
+                <button type="button" class="stage-tab" data-stage="1">MacBook M4 Pro</button>
+                <button type="button" class="stage-tab" data-stage="2">Watch &amp; AirPods</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARROSSEL DE DESTAQUES (4 ITENS RÁPIDOS) -->
+      <section id="destaques">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Vitrine Principal</div>
+            <h2 class="section-title">Destaques iStore Rp</h2>
+          </div>
+        </div>
+
+        <div class="carousel-box" id="carousel-box">
+          <div class="carousel-track" id="carousel-track"></div>
+          <div class="carousel-controls">
+            <div class="carousel-dots" id="carousel-dots"></div>
+            <div class="carousel-arrows">
+              <button type="button" class="c-arrow" id="prev-slide" aria-label="Anterior">←</button>
+              <button type="button" class="c-arrow" id="next-slide" aria-label="Próximo">→</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATÁLOGO COMPLETO -->
+      <section id="catalogo">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Linha Completa</div>
+            <h2 class="section-title">Catálogo de Produtos</h2>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="filter-bar">
+          <button type="button" class="filter-btn active" data-cat="todos">Todos os Produtos</button>
+          <button type="button" class="filter-btn" data-cat="iphones">iPhones Novos</button>
+          <button type="button" class="filter-btn" data-cat="macbooks">MacBooks</button>
+          <button type="button" class="filter-btn" data-cat="seminovos">Seminovos Certificados</button>
+          <button type="button" class="filter-btn" data-cat="acessorios">Watch &amp; AirPods</button>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid"></div>
+      </section>
+
+      <!-- AVALIAÇÕES GOOGLE & LOCALIZAÇÃO -->
+      <section id="avaliacoes">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Reputação Máxima no Google</div>
+            <h2 class="section-title">5,0 ★ em 221 Avaliações Reais</h2>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Ótimos produtos, preço justo e muitas opções de pagamento."</p>
+            <strong>Sandra.d Tercariol • Avaliação Google</strong>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Uma loja excelente ambiente, atendentes muito simpático e prestativos."</p>
+            <strong>Pollyana Goissis • Avaliação Google</strong>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Total atenção e celular ótimo estado e produto!"</p>
+            <strong>Gustavo vaz eduardo • Avaliação Google</strong>
+          </div>
+        </div>
+
+        <div class="location-card" id="localizacao">
+          <div>
+            <div class="section-kicker">Visite Nossa Loja Física</div>
+            <h2 class="section-title">Nova Aliança • Ribeirão Preto</h2>
+            <ul class="location-list">
+              <li><strong>Endereço:</strong> Av. Cel. Fernando Ferreira Leite, 1520 - Nova Aliança, Ribeirão Preto - SP, 14026-020</li>
+              <li><strong>Horário:</strong> Aberto até às 19:30</li>
+              <li><strong>WhatsApp / Telefone:</strong> (16) 98198-8044</li>
+              <li><strong>Garantia:</strong> Nota de venda emitida em seu nome + 1 ano Apple nos novos</li>
+            </ul>
+            <a href="https://wa.me/5516981988044?text=Ol%C3%A1%20iStore%20Rp!%20Gostaria%20de%20agendar%20uma%20visita%20na%20loja%20da%20Nova%20Alian%C3%A7a." target="_blank" rel="noopener" class="btn-primary">Chamar no WhatsApp</a>
+          </div>
+          <div>
+            <iframe
+              class="map-frame"
+              title="Mapa iStore Rp Ribeirão Preto"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Av.%20Cel.%20Fernando%20Ferreira%20Leite,%201520%20-%20Nova%20Alian%C3%A7a,%20Ribeir%C3%A3o%20Preto%20-%20SP&output=embed">
+            </iframe>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>iStore Rp Apple e Importados</strong> • Av. Cel. Fernando Ferreira Leite, 1520 - Nova Aliança, Ribeirão Preto - SP • (16) 98198-8044</p>
+  </footer>
+
+  <script>
+    // 1. TELA DE ABERTURA (GARANTIDA E RÁPIDA)
+    (function initIntro() {
+      const intro = document.getElementById("intro-screen");
+      const fill = document.getElementById("intro-fill");
+      const percent = document.getElementById("intro-percent");
+      const skip = document.getElementById("intro-skip");
+      let value = 0;
+
+      function closeIntro() {
+        intro.classList.add("hidden");
+      }
+
+      const timer = setInterval(() => {
+        value += 7;
+        if (value >= 100) {
+          value = 100;
+          fill.style.width = "100%";
+          percent.textContent = "100%";
+          clearInterval(timer);
+          setTimeout(closeIntro, 220);
+        } else {
+          fill.style.width = value + "%";
+          percent.textContent = value + "%";
+        }
+      }, 65);
+
+      skip.addEventListener("click", () => {
+        clearInterval(timer);
+        closeIntro();
+      });
+
+      setTimeout(closeIntro, 2400);
+    })();
+
+    // 2. ILUSTRAÇÕES VETORIAIS 3D ESTILIZADAS (SVG AUTOCONTIDOS)
+    const SVGS = {
+      iphonePro: `
+        <svg width="130" height="190" viewBox="0 0 130 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="tiFrame" x1="0" y1="0" x2="130" y2="190" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#94a3b8"/>
+              <stop offset="50%" stop-color="#334155"/>
+              <stop offset="100%" stop-color="#cbd5e1"/>
+            </linearGradient>
+            <linearGradient id="screenGrad" x1="20" y1="15" x2="110" y2="175" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="55%" stop-color="#1e3a8a"/>
+              <stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+          <rect x="16" y="8" width="98" height="174" rx="22" fill="url(#tiFrame)"/>
+          <rect x="21" y="13" width="88" height="164" rx="18" fill="url(#screenGrad)"/>
+          <rect x="47" y="21" width="36" height="9" rx="4.5" fill="#020617"/>
+          <circle cx="52" cy="54" r="13" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+          <circle cx="52" cy="84" r="13" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+          <circle cx="78" cy="69" r="13" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+        </svg>`,
+      macbook: `
+        <svg width="210" height="150" viewBox="0 0 210 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="macScreen" x1="25" y1="18" x2="185" y2="115" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#090d16"/>
+              <stop offset="50%" stop-color="#312e81"/>
+              <stop offset="100%" stop-color="#0ea5e9"/>
+            </linearGradient>
+          </defs>
+          <rect x="24" y="16" width="162" height="102" rx="10" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="30" y="22" width="150" height="90" rx="6" fill="url(#macScreen)"/>
+          <path d="M8 118H202L192 130H18L8 118Z" fill="#cbd5e1"/>
+          <rect x="85" y="118" width="40" height="4" rx="2" fill="#64748b"/>
+        </svg>`,
+      watchPods: `
+        <svg width="190" height="160" viewBox="0 0 190 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="14" width="32" height="132" rx="12" fill="#1e293b"/>
+          <rect x="32" y="38" width="56" height="84" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+          <circle cx="60" cy="80" r="18" stroke="#38bdf8" stroke-width="3" stroke-dasharray="80 30"/>
+          <rect x="108" y="64" width="54" height="58" rx="16" fill="#f8fafc"/>
+          <line x1="108" y1="84" x2="162" y2="84" stroke="#cbd5e1" stroke-width="2"/>
+          <circle cx="135" cy="96" r="3" fill="#22c55e"/>
+        </svg>`,
+      iphoneStd: `
+        <svg width="130" height="190" viewBox="0 0 130 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="10" width="94" height="170" rx="20" fill="#38bdf8"/>
+          <rect x="22" y="14" width="86" height="162" rx="17" fill="#0b1120"/>
+          <rect x="44" y="36" width="24" height="54" rx="12" fill="#1e293b" stroke="#7dd3fc" stroke-width="2"/>
+          <circle cx="56" cy="50" r="7" fill="#020617" stroke="#bae6fd" stroke-width="2"/>
+          <circle cx="56" cy="75" r="7" fill="#020617" stroke="#bae6fd" stroke-width="2"/>
+        </svg>`
+    };
+
+    // 3. PALCO 3D INTERATIVO DO HERO
+    const stageData = [
+      {
+        title: "iPhone 16 Pro Max Titanium",
+        desc: "Chip A18 Pro • Estrutura em Titânio • Lacrado 1 Ano Apple",
+        svg: SVGS.iphonePro
+      },
+      {
+        title: "MacBook Pro M4 Pro 512GB / 24GB",
+        desc: "Tela Liquid Retina XDR • Novo Lacrado • Garantia Oficial",
+        svg: SVGS.macbook
+      },
+      {
+        title: "Apple Watch & AirPods Pro",
+        desc: "Linha completa de acessórios originais lacrados",
+        svg: SVGS.watchPods
+      }
+    ];
+
+    const stageVisual = document.getElementById("stage-visual");
+    const stageTitle = document.getElementById("stage-title");
+    const stageDesc = document.getElementById("stage-desc");
+    const stageCard = document.getElementById("stage-card");
+
+    function renderStage(idx) {
+      const item = stageData[idx];
+      stageVisual.innerHTML = item.svg;
+      stageTitle.textContent = item.title;
+      stageDesc.textContent = item.desc;
+    }
+    renderStage(0);
+
+    document.querySelectorAll(".stage-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".stage-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderStage(Number(btn.dataset.stage));
+      });
+    });
+
+    stageCard.addEventListener("mousemove", (e) => {
+      const rect = stageCard.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      stageCard.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`;
+    });
+
+    stageCard.addEventListener("mouseleave", () => {
+      stageCard.style.transform = "rotateY(0deg) rotateX(0deg)";
+    });
+
+    // 4. DADOS DOS PRODUTOS (CARROSSEL 4 DESTAQUES + CATÁLOGO COMPLETO)
+    const products = [
+      {
+        name: "MacBook Pro M4 Pro 512GB / 24GB RAM",
+        cat: "macbooks",
+        tag: "Novo Lacrado • 1 Ano Apple",
+        desc: "Chip M4 Pro de última geração, 24GB de memória unificada e SSD de 512GB com Nota Fiscal.",
+        svg: SVGS.macbook,
+        featured: true
+      },
+      {
+        name: "iPhone 16 128GB Novo Lacrado",
+        cat: "iphones",
+        tag: "Novo Lacrado • 1 Ano Apple",
+        desc: "Aparelho novo lacrado na caixa com 1 ano de garantia oficial Apple e Nota de venda em seu nome.",
+        svg: SVGS.iphoneStd,
+        featured: true
+      },
+      {
+        name: "iPhone 16 Pro Max 256GB Titanium",
+        cat: "iphones",
+        tag: "Linha Pro • Novo Lacrado",
+        desc: "Acabamento em titânio aeroespacial, câmera Pro 4K 120fps e garantia mundial Apple.",
+        svg: SVGS.iphonePro,
+        featured: true
+      },
+      {
+        name: "iPhone Seminovo Certificado",
+        cat: "seminovos",
+        tag: "Revisado • Com Garantia",
+        desc: "Aparelhos selecionados, saúde de bateria verificada, sem detalhes e com garantia iStore Rp.",
+        svg: SVGS.iphonePro,
+        featured: true
+      },
+      {
+        name: "iPhone 15 128GB Novo Lacrado",
+        cat: "iphones",
+        tag: "Novo Lacrado • 1 Ano Apple",
+        desc: "Dynamic Island, câmera principal de 48MP e conector USB-C com garantia oficial Apple.",
+        svg: SVGS.iphoneStd,
+        featured: false
+      },
+      {
+        name: "MacBook Air M3 13\" / 15\"",
+        cat: "macbooks",
+        tag: "Novo Lacrado • 1 Ano Apple",
+        desc: "Design ultrafino silencioso, bateria para o dia inteiro e desempenho rápido para trabalho.",
+        svg: SVGS.macbook,
+        featured: false
+      },
+      {
+        name: "Apple Watch Series 10 GPS",
+        cat: "acessorios",
+        tag: "Novo Lacrado • 1 Ano Apple",
+        desc: "Caixa mais fina, tela ampla e monitoramento avançado de saúde e treinos.",
+        svg: SVGS.watchPods,
+        featured: false
+      },
+      {
+        name: "AirPods Pro (2ª Geração) USB-C",
+        cat: "acessorios",
+        tag: "Original Lacrado",
+        desc: "Cancelamento ativo de ruído, Áudio Espacial e estojo de recarga MagSafe USB-C.",
+        svg: SVGS.watchPods,
+        featured: false
+      }
+    ];
+
+    function wppLink(productName) {
+      return `https://wa.me/5516981988044?text=${encodeURIComponent("Olá iStore Rp! Tenho interesse no: " + productName)}`;
+    }
+
+    // RENDERIZA CARROSSEL DE 4 DESTAQUES (2.5s)
+    const featuredItems = products.filter((p) => p.featured);
+    const track = document.getElementById("carousel-track");
+    const dotsWrap = document.getElementById("carousel-dots");
+    let currentSlide = 0;
+
+    track.innerHTML = featuredItems
+      .map(
+        (item) => `
+      <div class="carousel-slide">
+        <div class="slide-art">${item.svg}</div>
+        <div class="slide-content">
+          <span class="slide-badge">${item.tag}</span>
+          <h3>${item.name}</h3>
+          <p>${item.desc}</p>
+          <a href="${wppLink(item.name)}" target="_blank" rel="noopener" class="btn-primary">Consultar no WhatsApp</a>
+        </div>
+      </div>`
+      )
+      .join("");
+
+    dotsWrap.innerHTML = featuredItems
+      .map((_, i) => `<button type="button" class="c-dot ${i === 0 ? "active" : ""}" data-idx="${i}" aria-label="Slide ${i + 1}"></button>`)
+      .join("");
+
+    function goToSlide(index) {
+      currentSlide = (index + featuredItems.length) % featuredItems.length;
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      document.querySelectorAll(".c-dot").forEach((d, idx) => {
+        d.classList.toggle("active", idx === currentSlide);
+      });
+    }
+
+    document.getElementById("prev-slide").addEventListener("click", () => goToSlide(currentSlide - 1));
+    document.getElementById("next-slide").addEventListener("click", () => goToSlide(currentSlide + 1));
+    dotsWrap.addEventListener("click", (e) => {
+      if (e.target.dataset.idx !== undefined) goToSlide(Number(e.target.dataset.idx));
+    });
+
+    let autoplay = setInterval(() => goToSlide(currentSlide + 1), 2500);
+    const carouselBox = document.getElementById("carousel-box");
+    carouselBox.addEventListener("mouseenter", () => clearInterval(autoplay));
+    carouselBox.addEventListener("mouseleave", () => {
+      autoplay = setInterval(() => goToSlide(currentSlide + 1), 2500);
+    });
+
+    // RENDERIZA CATÁLOGO COMPLETO
+    const grid = document.getElementById("catalog-grid");
+
+    function renderCatalog(category) {
+      const list = category === "todos" ? products : products.filter((p) => p.cat === category);
+      grid.innerHTML = list
+        .map(
+          (item) => `
+        <article class="product-card">
+          <div>
+            <div class="product-art">${item.svg}</div>
+            <div class="product-tag">${item.tag}</div>
+            <h4>${item.name}</h4>
+            <p>${item.desc}</p>
+          </div>
+          <a href="${wppLink(item.name)}" target="_blank" rel="noopener" class="btn-card-wpp">Consultar Valor no WhatsApp</a>
+        </article>`
+        )
+        .join("");
+    }
+    renderCatalog("todos");
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCatalog(btn.dataset.cat);
+      });
+    });
+
+    // MENU MOBILE
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+  </script>
+</body>
+</html>
