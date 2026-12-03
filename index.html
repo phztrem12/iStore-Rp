@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>iStore Rp Apple e Importados | Flagship Store em Ribeirão Preto - SP</title>
+  <meta name="description" content="iStore Rp Apple e Importados — 5 anos em Ribeirão Preto. iPhones novos lacrados com 1 ano de garantia Apple, MacBooks, Seminovos certificados e Nota Fiscal no seu nome. Nota 5,0 no Google (221 avaliações)." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Three.js para Tela de Abertura 3D Cinematográfica -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter (Estética SF Pro Display / Text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#050507',
+            surface: '#0d0e12',
+            sapphire: '#2997ff',
+            titanium: '#d4c5b0',
+            titaniumDark: '#8a8175',
+          },
+          animation: {
+            'float-slow': 'floatSlow 7s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+            'shimmer': 'shimmer 2.8s linear infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.45', transform: 'scale(1)' },
+              '50%': { opacity: '0.85', transform: 'scale(1.06)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #050507;
+      --accent-sapphire: #2997ff;
+      --accent-titanium: #d4c5b0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: #f5f5f7;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100vw;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    /* Fluid Typography */
+    .hero-title {
+      font-size: clamp(2.15rem, 5.2vw, 4.35rem);
+      line-height: 1.06;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.8vw, 3.1rem);
+      line-height: 1.12;
+    }
+
+    /* Glassmorphism & Brushed Titanium Borders */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(22, 24, 31, 0.72), rgba(10, 11, 15, 0.85));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(212, 197, 176, 0.14);
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card-3d {
+      background: linear-gradient(160deg, rgba(28, 30, 38, 0.65) 0%, rgba(11, 12, 16, 0.92) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card-3d:hover {
+      border-color: rgba(212, 197, 176, 0.35);
+      box-shadow: 0 30px 70px -15px rgba(41, 151, 255, 0.16), 0 0 1px 1px rgba(212, 197, 176, 0.18);
+    }
+
+    /* Titanium Text Gradient */
+    .text-titanium-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #e5dec9 48%, #a69884 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-sapphire-gradient {
+      background: linear-gradient(135deg, #6bb8ff 0%, #2997ff 55%, #0066cc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Specular Reflection Overlay for 3D Stage */
+    .specular-glare {
+      pointer-events: none;
+      background: radial-gradient(
+        circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(41, 151, 255, 0.06) 35%,
+        transparent 70%
+      );
+      transition: opacity 0.3s ease;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(34px) scale(0.98);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050507;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 197, 176, 0.25);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(41, 151, 255, 0.6);
+    }
+
+    /* Cinematic Intro Curtain Transition */
+    #cinematic-intro {
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s;
+    }
+    #cinematic-intro.intro-hidden {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Hide scrollbar for category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Volumetric Background Grid */
+    .obsidian-grid {
+      background-size: 64px 64px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sapphire/30 selection:text-white">
+
+  <!-- =====================================================================
+       1. TELA DE ABERTURA CINEMATOGRÁFICA 3D (THREE.JS + TITANIUM RING)
+       ===================================================================== -->
+  <div id="cinematic-intro" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#050507] overflow-hidden">
+    <!-- Canvas 3D Partículas e Anel Orbital de Titânio -->
+    <canvas id="intro-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+    <!-- Brilho Volumétrico Central -->
+    <div class="pointer-events-none absolute w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] rounded-full bg-sapphire/15 blur-[110px] animate-pulse-glow"></div>
+    <div class="pointer-events-none absolute w-[220px] h-[220px] rounded-full bg-titanium/10 blur-[80px]"></div>
+
+    <!-- Conteúdo Central da Abertura -->
+    <div class="relative z-10 flex flex-col items-center px-6 text-center max-w-md w-full">
+      <!-- Emblema Vetorial Exclusivo iStore RP -->
+      <div id="intro-logo-box" class="mb-6 relative flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-3xl glass-panel border border-titanium/30 shadow-[0_0_50px_rgba(41,151,255,0.28)] transform scale-90 opacity-0 transition-all duration-700">
+        <svg class="w-11 h-11 sm:w-12 sm:h-12 text-titanium" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="titGradIntro" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="50%" stop-color="#D4C5B0"/>
+              <stop offset="100%" stop-color="#2997FF"/>
+            </linearGradient>
+          </defs>
+          <rect x="7" y="7" width="34" height="34" rx="10" stroke="url(#titGradIntro)" stroke-width="2"/>
+          <path d="M18 19.5V31M18 15.2V15.3" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M23.5 31V16.5H29C31.4853 16.5 33.5 18.5147 33.5 21C33.5 23.4853 31.4853 25.5 29 25.5H23.5" stroke="url(#titGradIntro)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="33.5" cy="30.5" r="2" fill="#2997FF"/>
+        </svg>
+      </div>
+
+      <div id="intro-text-box" class="opacity-0 translate-y-3 transition-all duration-700 delay-150">
+        <span class="inline-block text-[11px] uppercase tracking-[0.34em] text-titanium/80 font-medium mb-2">
+          Ribeirão Preto • Flagship Experience
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          iStore <span class="text-titanium-gradient">Rp</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 font-light tracking-wide">
+          Apple & Importados • 5 Anos de Procedência
+        </p>
+      </div>
+
+      <!-- Barra de Progresso Metálica Ultrafina -->
+      <div class="w-56 sm:w-64 h-[2px] bg-white/10 rounded-full overflow-hidden mt-8 relative">
+        <div id="intro-progress-bar" class="h-full w-0 bg-gradient-to-r from-titanium via-white to-sapphire rounded-full transition-all duration-150 ease-out shadow-[0_0_12px_#2997ff]"></div>
+      </div>
+
+      <div class="mt-3 flex items-center justify-between w-56 sm:w-64 text-[10px] uppercase tracking-widest text-zinc-500">
+        <span>Iniciando iStore Rp</span>
+        <span id="intro-percent" class="text-titanium font-mono">0%</span>
+      </div>
+    </div>
+
+    <!-- Botão Discreto Pular Intro -->
+    <button id="skip-intro-btn" type="button" aria-label="Pular introdução" class="absolute bottom-7 right-6 sm:bottom-9 sm:right-9 z-20 px-4 py-2 rounded-full text-xs font-medium text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 backdrop-blur-md transition-all flex items-center gap-1.5">
+      <span>Pular Intro</span>
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       2. HEADER FLUTUANTE GLASSMORPHISM
+       ===================================================================== -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-3 sm:px-6 pt-3 sm:pt-4">
+    <nav class="max-w-7xl mx-auto glass-panel rounded-2xl sm:rounded-full px-4 sm:px-6 py-3 flex items-center justify-between border border-white/10">
+      <!-- Marca & Emblema -->
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-zinc-800 to-black border border-titanium/30 flex items-center justify-center shadow-inner group-hover:border-sapphire/60 transition-colors">
+          <svg class="w-6 h-6" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="36" height="36" rx="10" stroke="#D4C5B0" stroke-width="2.2"/>
+            <path d="M17.5 20V31M17.5 15.5V15.6" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M23.5 31V16.5H29C31.5 16.5 33.5 18.5 33.5 21C33.5 23.5 31.5 25.5 29 25.5H23.5" stroke="#D4C5B0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="33.5" cy="30.5" r="2.2" fill="#2997FF"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white">iStore <span class="text-titanium">Rp</span></span>
+            <span class="hidden md:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-titanium/15 text-titanium border border-titanium/25">5.0 ★</span>
+          </div>
+          <span class="text-[10px] text-zinc-400 tracking-wider uppercase hidden sm:block">Apple & Importados</span>
+        </div>
+      </a>
+
+      <!-- Links Desktop -->
+      <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-300">
+        <a href="#inicio" class="hover:text-white transition-colors py-1">Início</a>
+        <a href="#destaques" class="hover:text-titanium transition-colors py-1 flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-sapphire animate-pulse"></span>
+          <span>Destaques</span>
+        </a>
+        <a href="#catalogo" class="hover:text-white transition-colors py-1">Catálogo Completo</a>
+        <a href="#diferenciais" class="hover:text-white transition-colors py-1">Diferenciais</a>
+        <a href="#avaliacoes" class="hover:text-white transition-colors py-1">Avaliações</a>
+        <a href="#localizacao" class="hover:text-white transition-colors py-1">Localização</a>
+      </div>
+
+      <!-- CTA WhatsApp + Menu Mobile Trigger -->
+      <div class="flex items-center gap-2.5">
+        <a href="https://wa.me/5516981988044?text=Ol%C3%A1%20iStore%20Rp!%20Vim%20pelo%20site%20oficial%20e%20gostaria%20de%20um%20atendimento." target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-3.5 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#2997ff] to-[#0071e3] hover:brightness-110 active:scale-95 transition-all shadow-[0_0_25px_rgba(41,151,255,0.35)]">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="hidden sm:inline">(16) 98198-8044</span>
+          <span class="sm:hidden">WhatsApp</span>
+        </a>
+
+        <!-- Botão Menu Mobile -->
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir Menu" aria-expanded="false"
+                class="lg:hidden p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-colors">
+          <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="8" y2="8"/><line x1="4" x2="20" y1="16" y2="16"/></svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MENU MOBILE FULLSCREEN ANIMADO -->
+  <div id="mobile-menu-drawer" class="fixed inset-0 z-40 bg-[#050507]/95 backdrop-blur-2xl flex flex-col justify-between px-6 pt-28 pb-10 opacity-0 pointer-events-none transition-all duration-400 lg:hidden">
+    <div class="flex flex-col space-y-4">
+      <span class="text-[11px] uppercase tracking-[0.25em] text-titanium/70 mb-1">Navegação Flagship</span>
+      <a href="#inicio" class="mobile-nav-link text-2xl font-display font-semibold text-white hover:text-sapphire py-2 border-b border-white/5 transition-colors">Início</a>
+      <a href="#destaques" class="mobile-nav-link text-2xl font-display font-semibold text-titanium hover:text-white py-2 border-b border-white/5 transition-colors flex items-center justify-between">
+        <span>Destaques Apple</span>
+        <span class="text-xs px-2.5 py-1 rounded-full bg-sapphire/20 text-sapphire">Vitrine 3D</span>
+      </a>
+      <a href="#catalogo" class="mobile-nav-link text-2xl font-display font-semibold text-white hover:text-sapphire py-2 border-b border-white/5 transition-colors">Catálogo Completo</a>
+      <a href="#diferenciais" class="mobile-nav-link text-2xl font-display font-semibold text-white hover:text-sapphire py-2 border-b border-white/5 transition-colors">Por que a iStore Rp</a>
+      <a href="#avaliacoes" class="mobile-nav-link text-2xl font-display font-semibold text-white hover:text-sapphire py-2 border-b border-white/5 transition-colors">Avaliações Google (5,0 ★)</a>
+      <a href="#localizacao" class="mobile-nav-link text-2xl font-display font-semibold text-white hover:text-sapphire py-2 border-b border-white/5 transition-colors">Loja & Localização</a>
+    </div>
+
+    <div class="glass-panel rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between text-xs text-zinc-400">
+        <span>Nova Aliança • Ribeirão Preto</span>
+        <span id="mobile-status-badge" class="text-emerald-400 font-medium">Aberto até 19:30</span>
+      </div>
+      <a href="https://wa.me/5516981988044?text=Ol%C3%A1%20iStore%20Rp!%20Gostaria%20de%20falar%20com%20um%20especialista." target="_blank" rel="noopener noreferrer"
+         class="w-full py-3.5 rounded-xl bg-sapphire text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg">
+        <span>Falar com Especialista no WhatsApp</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       3. HERO SECTION CINEMATOGRÁFICA & PALCO 3D INTERATIVO
+       ===================================================================== -->
+  <main>
+    <section id="inicio" class="relative min-h-screen pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8 flex items-center overflow-hidden">
+      <!-- Fundo Volumétrico & Grid -->
+      <div class="absolute inset-0 obsidian-grid pointer-events-none"></div>
+      <div class="absolute -top-24 -left-24 w-[380px] sm:w-[560px] h-[380px] sm:h-[560px] rounded-full bg-sapphire/15 blur-[130px] pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-[340px] sm:w-[500px] h-[340px] sm:h-[500px] rounded-full bg-titanium/10 blur-[130px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+        
+        <!-- Coluna Esquerda: Copywriting Flagship & Autoridade -->
+        <div class="lg:col-span-7 flex flex-col items-start text-left space-y-6">
+          <!-- Pill Superior: Google 5.0 + Status em Tempo Real -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="#avaliacoes" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border border-titanium/25 hover:border-titanium/50 transition-all">
+              <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span class="text-xs font-semibold text-white">5,0 no Google</span>
+              <span class="text-xs text-zinc-400">(221 avaliações)</span>
+            </a>
+
+            <div id="store-live-status" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-zinc-300">
+              <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="status-text">Aberto • Fecha às 19:30</span>
+            </div>
+          </div>
+
+          <!-- Título Principal Impactante -->
+          <h1 class="hero-title font-display font-extrabold text-white tracking-tight">
+            Tecnologia Apple com <span class="text-titanium-gradient">Procedência</span> e Experiência Flagship em <span class="text-sapphire-gradient">Ribeirão Preto.</span>
+          </h1>
+
+          <!-- Subtítulo Institucional -->
+          <p class="text-base sm:text-lg text-zinc-300/90 leading-relaxed max-w-2xl font-normal">
+            Há <strong class="text-white font-semibold">5 anos no mercado de Ribeirão Preto</strong> entregando aparelhos <strong class="text-titanium font-medium">novos lacrados com 1 ano de garantia Apple</strong> e seminovos certificados — todos com <strong class="text-white font-medium">Nota Fiscal emitida no seu nome</strong>.
+          </p>
+
+          <!-- CTAs Principais -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto pt-2">
+            <a href="#destaques" class="px-7 py-4 rounded-2xl font-display font-semibold text-sm sm:text-base text-black bg-gradient-to-r from-white via-[#f3ede2] to-titanium hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2.5 shadow-[0_12px_35px_rgba(212,197,176,0.25)]">
+              <span>Ver Destaques Apple</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+
+            <a href="#catalogo" class="px-7 py-4 rounded-2xl font-display font-semibold text-sm sm:text-base text-white glass-panel hover:bg-white/10 border border-white/15 active:scale-[0.98] transition-all flex items-center justify-center gap-2.5">
+              <svg class="w-4 h-4 text-sapphire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span>Catálogo Completo</span>
+            </a>
+          </div>
+
+          <!-- Micro-Destaques de Confiança -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-4 border-t border-white/10 w-full max-w-xl">
+            <div>
+              <p class="font-display text-xl sm:text-2xl font-bold text-white">5 Anos</p>
+              <p class="text-xs text-zinc-400">Tradição na Nova Aliança</p>
+            </div>
+            <div>
+              <p class="font-display text-xl sm:text-2xl font-bold text-titanium">NF Nominal</p>
+              <p class="text-xs text-zinc-400">Emitida no seu nome</p>
+            </div>
+            <div>
+              <p class="font-display text-xl sm:text-2xl font-bold text-sapphire">1 Ano</p>
+              <p class="text-xs text-zinc-400">Garantia Mundial Apple</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: PALCO 3D INTERATIVO DE PRODUTO -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center w-full" style="perspective: 1400px;">
+          <div id="hero-3d-stage" class="relative w-full max-w-[430px] rounded-[32px] glass-panel p-5 sm:p-6 border border-titanium/25 shadow-[0_35px_90px_-15px_rgba(0,0,0,0.9)] cursor-grab active:cursor-grabbing select-none" style="transform-style: preserve-3d; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);">
+            
+            <!-- Reflexo Especular Dinâmico -->
+            <div id="hero-glare" class="specular-glare absolute inset-0 rounded-[32px] z-20"></div>
+
+            <!-- Topo do Palco 3D -->
+            <div class="flex items-center justify-between mb-4 relative z-10" style="transform: translateZ(24px);">
+              <span id="stage-badge" class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-sapphire/20 text-sapphire border border-sapphire/30">
+                Novo • Lacrado
+              </span>
+              <span class="text-[11px] text-zinc-400 flex items-center gap-1">
+                <svg class="w-3.5 h-3.5 text-titanium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/></svg>
+                Interativo 3D
+              </span>
+            </div>
+
+            <!-- Imagem Principal em Flutuação 3D -->
+            <!-- Ilustração Vetorial 3D Estilizada em Flutuação -->
+            <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-b from-[#131620] via-[#090a0f] to-[#050507] border border-white/10 mb-5 flex items-center justify-center" style="transform: translateZ(38px);">
+              <div id="stage-illustration" class="w-full h-full flex items-center justify-center p-4 transition-all duration-300">
+                <!-- Ilustração inicial injetada via JS -->
+              </div>
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050507] via-transparent to-transparent opacity-80"></div>
+              
+              <!-- Etiqueta Flutuante sobre a Ilustração -->
+              <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between z-10">
+                <div>
+                  <p id="stage-category" class="text-[11px] uppercase tracking-widest text-titanium font-medium">Linha Pro Titanium</p>
+                  <h3 id="stage-title" class="font-display text-lg sm:text-xl font-bold text-white leading-tight">iPhone 16 Pro Max</h3>
+                </div>
+                <span id="stage-spec" class="px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md border border-white/15 text-[11px] font-mono text-zinc-200">
+                  256GB • Lacrado
+                </span>
+              </div>
+            </div>
+
+            <!-- Descrição Curta + Botão Direto -->
+            <div class="space-y-4 relative z-10" style="transform: translateZ(20px);">
+              <p id="stage-desc" class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                Acabamento em titânio aeroespacial, chip A18 Pro, 1 ano de garantia mundial Apple e Nota Fiscal no seu nome.
+              </p>
+
+              <a id="stage-cta" href="https://wa.me/5516981988044?text=Ol%C3%A1%20iStore%20Rp!%20Tenho%20interesse%20no%20iPhone%2016%20Pro%20Max%20256GB%20Novo%20Lacrado." target="_blank" rel="noopener noreferrer"
+                 class="w-full py-3.5 px-4 rounded-xl bg-white/10 hover:bg-sapphire text-white font-semibold text-xs sm:text-sm border border-white/15 hover:border-sapphire transition-all flex items-center justify-center gap-2">
+                <span>Consultar Disponibilidade</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Seletor Rápido do Palco 3D -->
+          <div class="mt-4 flex items-center justify-center gap-2 p-1.5 rounded-full glass-panel border border-white/10">
+            <button type="button" data-stage="0" class="stage-switch-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-black transition-all">
+              iPhone 16 Pro
+            </button>
+            <button type="button" data-stage="1" class="stage-switch-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition-all">
+              MacBook M4 Pro
+            </button>
+            <button type="button" data-stage="2" class="stage-switch-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition-all">
+              Watch & AirPods
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. CARROSSEL AUTOMÁTICO RÁPIDO DE DESTAQUES (4 MODELOS PRINCIPAIS)
+         ===================================================================== -->
+    <section id="destaques" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 relative border-t border-white/5 bg-[#06070a]">
+      <div class="max-w-7xl mx-auto">
+        
+        <!-- Cabeçalho do Carrossel de Destaques -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-up">
+          <div>
+            <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.26em] text-titanium font-semibold mb-2">
+              <span class="w-2 h-2 rounded-full bg-sapphire animate-ping"></span>
+              Vitrine em Destaque
+            </span>
+            <h2 class="section-title font-display font-bold text-white">
+              Destaques <span class="text-sapphire-gradient">iStore Rp.</span>
+            </h2>
+            <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-xl">
+              Seleção especial com os 4 lançamentos e campeões de procura da loja. Clique para consultar disponibilidade imediata.
+            </p>
+          </div>
+
+          <!-- Controles Rápidos no Topo -->
+          <div class="flex items-center gap-3 self-start md:self-end">
+            <span id="carousel-autoplay-status" class="text-[11px] uppercase tracking-wider text-zinc-400">
+              Carrossel Dinâmico
+            </span>
+            <button id="prod-prev-btn" type="button" aria-label="Destaque anterior" class="w-11 h-11 rounded-full glass-panel hover:bg-white/10 border border-white/15 flex items-center justify-center text-white active:scale-90 transition-all">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button id="prod-next-btn" type="button" aria-label="Próximo destaque" class="w-11 h-11 rounded-full glass-panel hover:bg-white/10 border border-white/15 flex items-center justify-center text-white active:scale-90 transition-all">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Viewport do Carrossel Automático (4 Destaques) -->
+        <div id="product-carousel-wrapper" class="relative reveal-up">
+          <div class="overflow-hidden rounded-3xl">
+            <div id="product-carousel-track" class="flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform">
+              <!-- 4 Cards de Destaque injetados dinamicamente via JS -->
+            </div>
+          </div>
+
+          <!-- Indicadores de Posição -->
+          <div class="mt-7 flex items-center justify-center">
+            <div id="product-dots" class="flex items-center gap-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. CATÁLOGO COMPLETO (TODOS OS PRODUTOS EM GRADE RESPONSIVA)
+         ===================================================================== -->
+    <section id="catalogo" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative border-t border-white/5">
+      <div class="max-w-7xl mx-auto">
+        
+        <!-- Cabeçalho do Catálogo + Filtros -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal-up">
+          <div>
+            <span class="inline-block text-xs uppercase tracking-[0.26em] text-sapphire font-semibold mb-2">Linha Completa</span>
+            <h2 class="section-title font-display font-bold text-white">
+              Catálogo <span class="text-titanium-gradient">Apple & Importados.</span>
+            </h2>
+            <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-xl">
+              Explore todo o nosso portfólio de aparelhos novos lacrados com 1 ano de garantia Apple e seminovos certificados com Nota Fiscal no seu nome.
+            </p>
+          </div>
+
+          <!-- Filtros de Categoria (Scroll horizontal suave no mobile) -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filtrar catálogo por categoria">
+            <button type="button" data-filter="todos" class="cat-filter-btn shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-black transition-all">
+              Todos os Produtos
+            </button>
+            <button type="button" data-filter="iphones" class="cat-filter-btn shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-zinc-300 hover:bg-white/10 border border-white/10 transition-all">
+              iPhones Novos
+            </button>
+            <button type="button" data-filter="macbooks" class="cat-filter-btn shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-zinc-300 hover:bg-white/10 border border-white/10 transition-all">
+              MacBooks
+            </button>
+            <button type="button" data-filter="seminovos" class="cat-filter-btn shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-zinc-300 hover:bg-white/10 border border-white/10 transition-all">
+              Seminovos Certificados
+            </button>
+            <button type="button" data-filter="acessorios" class="cat-filter-btn shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-zinc-300 hover:bg-white/10 border border-white/10 transition-all">
+              Watch & AirPods
+            </button>
+          </div>
+        </div>
+
+        <!-- Grade Completa de Produtos -->
+        <div id="full-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal-up">
+          <!-- Todos os cards do catálogo injetados dinamicamente via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. PILARES DE CONFIANÇA (BENTO GRID 3D)
+         ===================================================================== -->
+    <section id="diferenciais" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/5">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal-up">
+          <span class="inline-block text-xs uppercase tracking-[0.26em] text-titanium font-semibold mb-2">Padrão iStore Rp</span>
+          <h2 class="section-title font-display font-bold text-white">
+            Segurança absoluta em <span class="text-sapphire-gradient">cada detalhe.</span>
+          </h2>
+          <p class="text-sm sm:text-base text-zinc-400 mt-3">
+            Comprar Apple exige procedência comprovada e suporte humano real. Conheça os pilares que tornaram a iStore Rp referência em Ribeirão Preto.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 reveal-up">
+          <!-- Pilar 1 -->
+          <div class="glass-card-3d rounded-3xl p-7 flex flex-col justify-between space-y-6">
+            <div class="w-12 h-12 rounded-2xl bg-titanium/15 border border-titanium/30 flex items-center justify-center text-titanium">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-bold text-white mb-2">5 Anos em Ribeirão Preto</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Meia década construindo confiança sólida na Nova Aliança com atendimento consultivo pronto para tirar todas as suas dúvidas.
+              </p>
+            </div>
+          </div>
+
+          <!-- Pilar 2 -->
+          <div class="glass-card-3d rounded-3xl p-7 flex flex-col justify-between space-y-6">
+            <div class="w-12 h-12 rounded-2xl bg-sapphire/15 border border-sapphire/30 flex items-center justify-center text-sapphire">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-bold text-white mb-2">Nota Fiscal no Seu Nome</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Transparência total: emitimos a nota de venda diretamente em seu nome, assegurando origem legal e proteção patrimonial.
+              </p>
+            </div>
+          </div>
+
+          <!-- Pilar 3 -->
+          <div class="glass-card-3d rounded-3xl p-7 flex flex-col justify-between space-y-6">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-bold text-white mb-2">1 Ano de Garantia Apple</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Todos os aparelhos novos são entregues 100% lacrados de fábrica com cobertura oficial mundial de 1 ano pela própria Apple.
+              </p>
+            </div>
+          </div>
+
+          <!-- Pilar 4 -->
+          <div class="glass-card-3d rounded-3xl p-7 flex flex-col justify-between space-y-6">
+            <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-300">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-bold text-white mb-2">Seminovos & Facilidades</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Seminovos com garantia iStore Rp, checklist técnico completo e diversas opções de pagamento para viabilizar seu upgrade.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. CARROSSEL AUTOMÁTICO DE AVALIAÇÕES REAIS DO GOOGLE (5,0 ★ - 221)
+         ===================================================================== -->
+    <section id="avaliacoes" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative border-t border-white/5 bg-[#07080b]">
+      <div class="max-w-7xl mx-auto">
+        
+        <!-- Banner de Reputação Google 5.0 -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12 reveal-up">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 mb-3">
+              <!-- Ícone Vetorial Google G -->
+              <svg class="w-4 h-4" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+              </svg>
+              <span class="text-xs font-semibold text-white">Avaliações Verificadas no Google</span>
+            </div>
+            <h2 class="section-title font-display font-bold text-white">
+              Nota máxima <span class="text-titanium-gradient">5,0 estrelas</span> por quem já comprou.
+            </h2>
+          </div>
+
+          <!-- Score Card 5.0 -->
+          <div class="glass-panel rounded-2xl px-6 py-4 flex items-center gap-4 border border-titanium/25 shrink-0">
+            <div class="font-display text-4xl font-extrabold text-white">5,0</div>
+            <div>
+              <div class="flex items-center gap-1 text-amber-400">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <p class="text-xs text-zinc-400 mt-0.5">Baseado em <strong class="text-white">221 avaliações</strong> reais</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carrossel Automático de Depoimentos Reais -->
+        <div id="reviews-carousel-wrapper" class="relative reveal-up">
+          <div class="overflow-hidden">
+            <div id="reviews-carousel-track" class="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]">
+              <!-- Depoimentos injetados via JS -->
+            </div>
+          </div>
+
+          <!-- Controles & Indicadores dos Depoimentos -->
+          <div class="mt-8 flex items-center justify-between">
+            <div id="reviews-dots" class="flex items-center gap-2"></div>
+            <div class="flex items-center gap-2.5">
+              <button id="rev-prev-btn" type="button" aria-label="Avaliação anterior" class="w-10 h-10 rounded-full glass-panel hover:bg-white/10 border border-white/15 flex items-center justify-center text-white transition-all">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button id="rev-next-btn" type="button" aria-label="Próxima avaliação" class="w-10 h-10 rounded-full glass-panel hover:bg-white/10 border border-white/15 flex items-center justify-center text-white transition-all">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. LOCALIZAÇÃO & CONTATO CINEMATOGRÁFICA
+         ===================================================================== -->
+    <section id="localizacao" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/5 relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch reveal-up">
+          
+          <!-- Informações da Loja Física -->
+          <div class="lg:col-span-5 glass-panel rounded-[32px] p-7 sm:p-9 flex flex-col justify-between space-y-8 border border-titanium/20">
+            <div class="space-y-4">
+              <span class="inline-block text-xs uppercase tracking-[0.26em] text-sapphire font-semibold">Visite Nossa Loja</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
+                Atendimento exclusivo na <span class="text-titanium-gradient">Nova Aliança.</span>
+              </h2>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Venha conhecer nossos aparelhos pessoalmente, testar os modelos e realizar a avaliação do seu iPhone seminovo com total conforto e segurança.
+              </p>
+            </div>
+
+            <div class="space-y-5">
+              <!-- Endereço -->
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-titanium shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-zinc-500 font-semibold">Endereço Oficial</p>
+                  <p class="text-sm text-white font-medium mt-0.5 leading-snug">
+                    Av. Cel. Fernando Ferreira Leite, 1520 - Nova Aliança, Ribeirão Preto - SP, 14026-020
+                  </p>
+                </div>
+              </div>
+
+              <!-- Horário -->
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-sapphire shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-zinc-500 font-semibold">Horário de Funcionamento</p>
+                  <p class="text-sm text-white font-medium mt-0.5">Segunda a Sexta e Sábado • Fecha às 19:30</p>
+                </div>
+              </div>
+
+              <!-- Telefone / WhatsApp -->
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-zinc-500 font-semibold">Telefone & WhatsApp</p>
+                  <a href="tel:+5516981988044" class="text-sm text-white hover:text-sapphire font-medium mt-0.5 inline-block transition-colors">
+                    (16) 98198-8044
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <a href="https://www.google.com/maps/search/?api=1&query=Av.+Cel.+Fernando+Ferreira+Leite,+1520+-+Nova+Alian%C3%A7a,+Ribeir%C3%A3o+Preto+-+SP,+14026-020" target="_blank" rel="noopener noreferrer"
+                 class="py-3.5 px-4 rounded-xl bg-white text-black hover:bg-titanium font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                <span>Traçar Rota</span>
+              </a>
+
+              <a href="https://wa.me/5516981988044?text=Ol%C3%A1%20iStore%20Rp!%20Gostaria%20de%20agendar%20uma%20visita%20na%20loja%20da%20Nova%20Alian%C3%A7a." target="_blank" rel="noopener noreferrer"
+                 class="py-3.5 px-4 rounded-xl bg-sapphire hover:brightness-110 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                <span>Chamar no WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Mapa Dark Embutido Interativo -->
+          <div class="lg:col-span-7 rounded-[32px] overflow-hidden glass-panel border border-white/10 min-h-[340px] sm:min-h-[440px] relative">
+            <iframe
+              title="Localização iStore Rp Apple e Importados - Ribeirão Preto"
+              src="https://maps.google.com/maps?q=Av.%20Cel.%20Fernando%20Ferreira%20Leite,%201520%20-%20Nova%20Alian%C3%A7a,%20Ribeir%C3%A3o%20Preto%20-%20SP&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full min-h-[340px] sm:min-h-[440px] border-0 filter invert-[92%] hue-rotate-180 contrast-[95%]"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            <div class="pointer-events-none absolute inset-0 rounded-[32px] ring-1 ring-inset ring-white/15"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER PREMIUM
+       ===================================================================== -->
+  <footer class="border-t border-white/10 bg-[#040406] py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-white/5 border border-titanium/25 flex items-center justify-center">
+          <span class="font-display font-bold text-sm text-titanium">iR</span>
+        </div>
+        <div>
+          <p class="font-display font-bold text-white text-sm">iStore Rp Apple e Importados</p>
+          <p class="text-xs text-zinc-500">Av. Cel. Fernando Ferreira Leite, 1520 - Nova Aliança, Ribeirão Preto - SP</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-5 text-xs text-zinc-400">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-titanium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          <span>Instagram Oficial</span>
+        </a>
+        <span>•</span>
+        <span>Nota Fiscal Nominal • Garantia Apple</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE WHATSAPP DISCRETO E ELEGANTE -->
+  <a href="https://wa.me/5516981988044?text=Ol%C3%A1%20iStore%20Rp!%20Gostaria%20de%20informações%20sobre%20aparelhos%20Apple." target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp com a iStore Rp"
+     class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 group flex items-center gap-2.5 pl-4 pr-3.5 py-3 rounded-full bg-[#111319]/90 hover:bg-[#161922] backdrop-blur-xl border border-titanium/30 shadow-[0_15px_40px_rgba(0,0,0,0.85)] transition-all hover:scale-105 active:scale-95">
+    <span class="text-xs font-semibold text-white hidden sm:inline">Atendimento Online</span>
+    <span class="w-9 h-9 rounded-full bg-gradient-to-tr from-[#25D366] to-[#128C7E] flex items-center justify-center text-white shadow-md">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </span>
+  </a>
+
+  <!-- =====================================================================
+       SCRIPT PRINCIPAL: 3D INTRO, PALCO 3D, CARROSSÉIS AUTOMÁTICOS & SIMULADOR
+       ===================================================================== -->
+  <script>
+    (function () {
+      const introOverlay = document.getElementById('cinematic-intro');
+      const progressBar = document.getElementById('intro-progress-bar');
+      const percentText = document.getElementById('intro-percent');
+      const logoBox = document.getElementById('intro-logo-box');
+      const textBox = document.getElementById('intro-text-box');
+      const skipBtn = document.getElementById('skip-intro-btn');
+      const introCanvas = document.getElementById('intro-canvas');
+
+      let introFinished = false;
+      let progressTimer = null;
+      let threeAnimId = null;
+
+      function finishIntro() {
+        if (introFinished) return;
+        introFinished = true;
+        if (progressTimer) clearInterval(progressTimer);
+        if (threeAnimId) cancelAnimationFrame(threeAnimId);
+
+        if (progressBar) progressBar.style.width = '100%';
+        if (percentText) percentText.textContent = '100%';
+
+        if (introOverlay) {
+          introOverlay.classList.add('intro-hidden');
+          setTimeout(() => {
+            introOverlay.style.display = 'none';
+          }, 900);
+        }
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+      }
+
+      if (skipBtn) {
+        skipBtn.addEventListener('click', finishIntro);
+      }
+
+      // Animação de entrada da marca na abertura
+      requestAnimationFrame(() => {
+        if (logoBox) {
+          logoBox.classList.remove('scale-90', 'opacity-0');
+          logoBox.classList.add('scale-100', 'opacity-100');
+        }
+        if (textBox) {
+          textBox.classList.remove('opacity-0', 'translate-y-3');
+          textBox.classList.add('opacity-100', 'translate-y-0');
+        }
+      });
+
+      // Fundo 3D Orbital & Partículas (isolado em try/catch para nunca travar a abertura)
+      try {
+        if (introCanvas && typeof THREE !== 'undefined') {
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+          camera.position.z = 5;
+
+          const renderer = new THREE.WebGLRenderer({ canvas: introCanvas, alpha: true, antialias: true });
+          renderer.setSize(window.innerWidth, window.innerHeight);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+          const ringGeo1 = new THREE.TorusGeometry(2.1, 0.016, 16, 100);
+          const ringMat1 = new THREE.MeshBasicMaterial({ color: 0xd4c5b0, transparent: true, opacity: 0.45 });
+          const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
+          ring1.rotation.x = Math.PI / 3;
+          scene.add(ring1);
+
+          const ringGeo2 = new THREE.TorusGeometry(2.55, 0.012, 16, 100);
+          const ringMat2 = new THREE.MeshBasicMaterial({ color: 0x2997ff, transparent: true, opacity: 0.4 });
+          const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
+          ring2.rotation.y = Math.PI / 4;
+          scene.add(ring2);
+
+          const particlesCount = 140;
+          const posArray = new Float32Array(particlesCount * 3);
+          for (let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 11;
+          }
+          const particlesGeo = new THREE.BufferGeometry();
+          particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+          const particlesMat = new THREE.PointsMaterial({ size: 0.032, color: 0xd4c5b0, transparent: true, opacity: 0.65 });
+          const particlesMesh = new THREE.Points(particlesGeo, particlesMat);
+          scene.add(particlesMesh);
+
+          const animateIntro3D = () => {
+            if (introFinished) return;
+            threeAnimId = requestAnimationFrame(animateIntro3D);
+            ring1.rotation.z += 0.008;
+            ring1.rotation.y += 0.004;
+            ring2.rotation.x += 0.006;
+            ring2.rotation.z -= 0.005;
+            particlesMesh.rotation.y += 0.0018;
+            renderer.render(scene, camera);
+          };
+          animateIntro3D();
+        }
+      } catch (err) {
+        // Fallback silencioso caso WebGL não esteja disponível no dispositivo
+      }
+
+      // Contador garantido em JavaScript puro (conclui em ~1.7s)
+      let currentPercent = 0;
+      progressTimer = setInterval(() => {
+        currentPercent += Math.floor(Math.random() * 8) + 6;
+        if (currentPercent >= 100) {
+          currentPercent = 100;
+          if (progressBar) progressBar.style.width = '100%';
+          if (percentText) percentText.textContent = '100%';
+          clearInterval(progressTimer);
+          setTimeout(finishIntro, 240);
+        } else {
+          if (progressBar) progressBar.style.width = currentPercent + '%';
+          if (percentText) percentText.textContent = currentPercent + '%';
+        }
+      }, 95);
+
+      // Trava de segurança máxima: garante abertura mesmo em abas em segundo plano
+      setTimeout(finishIntro, 2800);
+    })();
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const WHATSAPP_NUMBER = '5516981988044';
+
+      /* Menu Mobile & Status Ao Vivo */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-menu-drawer');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      let isMenuOpen = false;
+
+      function toggleMobileMenu(forceState) {
+        isMenuOpen = typeof forceState === 'boolean' ? forceState : !isMenuOpen;
+        if (!mobileDrawer) return;
+        if (isMenuOpen) {
+          mobileDrawer.classList.remove('opacity-0', 'pointer-events-none');
+          mobileDrawer.classList.add('opacity-100', 'pointer-events-auto');
+          if (iconOpen) iconOpen.classList.add('hidden');
+          if (iconClose) iconClose.classList.remove('hidden');
+          if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          mobileDrawer.classList.add('opacity-0', 'pointer-events-none');
+          mobileDrawer.classList.remove('opacity-100', 'pointer-events-auto');
+          if (iconOpen) iconOpen.classList.remove('hidden');
+          if (iconClose) iconClose.classList.add('hidden');
+          if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      }
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => toggleMobileMenu(false));
+      });
+
+      /* -------------------------------------------------------------------
+         4. ILUSTRAÇÕES VETORIAIS 3D EXCLUSIVAS (SEM FOTOS REAIS)
+         ------------------------------------------------------------------- */
+      function getProductIllustrationSVG(type) {
+        const illustrations = {
+          iphonePro: `
+            <svg class="w-44 h-44 sm:w-48 sm:h-48 drop-shadow-[0_22px_32px_rgba(41,151,255,0.28)]" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="titBody" x1="55" y1="20" x2="165" y2="200" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3c3934"/>
+                  <stop offset="45%" stop-color="#1c1d22"/>
+                  <stop offset="100%" stop-color="#0b0c10"/>
+                </linearGradient>
+                <linearGradient id="titFrame" x1="50" y1="15" x2="170" y2="205" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f2eadc"/>
+                  <stop offset="50%" stop-color="#a89b87"/>
+                  <stop offset="100%" stop-color="#4d473f"/>
+                </linearGradient>
+                <radialGradient id="lensGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#2997ff" stop-opacity="0.85"/>
+                  <stop offset="65%" stop-color="#0a2540" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#050507"/>
+                </radialGradient>
+              </defs>
+              <!-- Glow de fundo -->
+              <circle cx="110" cy="110" r="78" fill="#2997ff" fill-opacity="0.08"/>
+              <!-- Corpo Titânio -->
+              <rect x="56" y="18" width="108" height="184" rx="24" fill="url(#titBody)" stroke="url(#titFrame)" stroke-width="3.2"/>
+              <!-- Ilha de Câmeras Pro -->
+              <rect x="66" y="28" width="54" height="56" rx="15" fill="#14151a" stroke="#d4c5b0" stroke-opacity="0.35" stroke-width="1.5"/>
+              <!-- Lente Superior -->
+              <circle cx="82" cy="44" r="10.5" fill="url(#lensGlow)" stroke="#d4c5b0" stroke-width="1.8"/>
+              <circle cx="82" cy="44" r="4.5" fill="#06080f"/>
+              <circle cx="80" cy="42" r="1.6" fill="#ffffff" fill-opacity="0.75"/>
+              <!-- Lente Inferior -->
+              <circle cx="82" cy="68" r="10.5" fill="url(#lensGlow)" stroke="#d4c5b0" stroke-width="1.8"/>
+              <circle cx="82" cy="68" r="4.5" fill="#06080f"/>
+              <circle cx="80" cy="66" r="1.6" fill="#ffffff" fill-opacity="0.75"/>
+              <!-- Lente Lateral -->
+              <circle cx="105" cy="56" r="10.5" fill="url(#lensGlow)" stroke="#d4c5b0" stroke-width="1.8"/>
+              <circle cx="105" cy="56" r="4.5" fill="#06080f"/>
+              <circle cx="103" cy="54" r="1.6" fill="#ffffff" fill-opacity="0.75"/>
+              <!-- Flash & LiDAR -->
+              <circle cx="105" cy="37" r="3.2" fill="#f5e6c8"/>
+              <circle cx="105" cy="74" r="3.2" fill="#1f2430" stroke="#555" stroke-width="0.8"/>
+              <!-- Emblema Minimalista Central -->
+              <circle cx="110" cy="118" r="13" stroke="#d4c5b0" stroke-opacity="0.28" stroke-width="1.5"/>
+              <path d="M110 112v12M104 118h12" stroke="#d4c5b0" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+              <!-- Reflexo diagonal -->
+              <path d="M62 32L156 175" stroke="#ffffff" stroke-opacity="0.06" stroke-width="14" stroke-linecap="round"/>
+            </svg>`,
+
+          iphoneStandard: `
+            <svg class="w-44 h-44 sm:w-48 sm:h-48 drop-shadow-[0_22px_32px_rgba(41,151,255,0.3)]" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="ultramarineBody" x1="56" y1="20" x2="164" y2="200" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2c4c8c"/>
+                  <stop offset="50%" stop-color="#17274d"/>
+                  <stop offset="100%" stop-color="#0b1226"/>
+                </linearGradient>
+                <linearGradient id="aluEdge" x1="56" y1="18" x2="164" y2="202" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#8ec5ff"/>
+                  <stop offset="100%" stop-color="#2997ff"/>
+                </linearGradient>
+              </defs>
+              <circle cx="110" cy="110" r="76" fill="#2997ff" fill-opacity="0.12"/>
+              <rect x="58" y="20" width="104" height="180" rx="23" fill="url(#ultramarineBody)" stroke="url(#aluEdge)" stroke-width="3"/>
+              <!-- Módulo Vertical iPhone 16 -->
+              <rect x="69" y="30" width="28" height="54" rx="14" fill="#101b36" stroke="#6bb8ff" stroke-opacity="0.45" stroke-width="1.5"/>
+              <circle cx="83" cy="44" r="9" fill="#070d1c" stroke="#8ec5ff" stroke-width="1.8"/>
+              <circle cx="83" cy="44" r="3.5" fill="#2997ff"/>
+              <circle cx="83" cy="70" r="9" fill="#070d1c" stroke="#8ec5ff" stroke-width="1.8"/>
+              <circle cx="83" cy="70" r="3.5" fill="#2997ff"/>
+              <circle cx="105" cy="57" r="3.2" fill="#f7e9ce"/>
+              <!-- Anel MagSafe Estilizado -->
+              <circle cx="110" cy="120" r="24" stroke="#8ec5ff" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="6 4"/>
+              <circle cx="110" cy="120" r="8" fill="#2997ff" fill-opacity="0.25"/>
+            </svg>`,
+
+          macbookPro: `
+            <svg class="w-48 h-44 sm:w-56 sm:h-48 drop-shadow-[0_24px_34px_rgba(41,151,255,0.28)]" viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="macScreen" x1="40" y1="30" x2="220" y2="145" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1e293b"/>
+                  <stop offset="45%" stop-color="#0f172a"/>
+                  <stop offset="100%" stop-color="#05070d"/>
+                </linearGradient>
+                <linearGradient id="macGlowWave" x1="45" y1="130" x2="215" y2="45" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2997ff"/>
+                  <stop offset="55%" stop-color="#8b5cf6"/>
+                  <stop offset="100%" stop-color="#d4c5b0"/>
+                </linearGradient>
+                <linearGradient id="macBase" x1="18" y1="152" x2="242" y2="168" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#52525b"/>
+                  <stop offset="50%" stop-color="#d4c5b0"/>
+                  <stop offset="100%" stop-color="#3f3f46"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="130" cy="168" rx="102" ry="12" fill="#2997ff" fill-opacity="0.16"/>
+              <!-- Tampa / Tela Liquid Retina XDR -->
+              <rect x="38" y="32" width="184" height="118" rx="11" fill="#090a0f" stroke="#a1a1aa" stroke-width="2.4"/>
+              <rect x="44" y="38" width="172" height="106" rx="7" fill="url(#macScreen)"/>
+              <!-- Notch -->
+              <path d="M118 38h24v5a3 3 0 0 1-3 3h-18a3 3 0 0 1-3-3v-5z" fill="#050507"/>
+              <!-- Arte Abstrata M4 Pro na Tela -->
+              <path d="M48 124C84 82 126 135 168 74C185 50 202 52 212 58V140H48V124Z" fill="url(#macGlowWave)" fill-opacity="0.38"/>
+              <path d="M48 128C88 86 128 136 172 76C188 54 202 55 212 61" stroke="url(#macGlowWave)" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Chip M4 Badge -->
+              <rect x="106" y="76" width="48" height="26" rx="6" fill="#090b10" fill-opacity="0.85" stroke="#d4c5b0" stroke-opacity="0.5" stroke-width="1.2"/>
+              <text x="130" y="93" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="700">M4 PRO</text>
+              <!-- Base Unibody Space Black -->
+              <path d="M18 150H242L234 162C232 164.5 229 166 225 166H35C31 166 28 164.5 26 162L18 150Z" fill="url(#macBase)"/>
+              <rect x="110" y="150" width="40" height="4" rx="2" fill="#18181b"/>
+            </svg>`,
+
+          appleWatch: `
+            <svg class="w-44 h-44 sm:w-48 sm:h-48 drop-shadow-[0_20px_30px_rgba(212,197,176,0.25)]" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="watchCase" x1="65" y1="52" x2="155" y2="168" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f3eadb"/>
+                  <stop offset="50%" stop-color="#b5a690"/>
+                  <stop offset="100%" stop-color="#5c5346"/>
+                </linearGradient>
+              </defs>
+              <!-- Pulseira Superior e Inferior -->
+              <path d="M84 18H136L142 54H78L84 18Z" fill="#1c1e26" stroke="#3f3f46" stroke-width="1.5"/>
+              <path d="M78 166H142L136 202H84L78 166Z" fill="#1c1e26" stroke="#3f3f46" stroke-width="1.5"/>
+              <!-- Caixa Titânio -->
+              <rect x="66" y="50" width="88" height="120" rx="24" fill="url(#watchCase)"/>
+              <rect x="72" y="56" width="76" height="108" rx="19" fill="#07080c"/>
+              <!-- Digital Crown & Botão -->
+              <rect x="154" y="76" width="7" height="22" rx="3.5" fill="#d4c5b0"/>
+              <rect x="154" y="110" width="5" height="30" rx="2.5" fill="#a89b87"/>
+              <!-- Mostrador Esportivo / Anéis de Atividade -->
+              <circle cx="110" cy="110" r="28" stroke="#2997ff" stroke-width="4.5" stroke-dasharray="135 45" stroke-linecap="round"/>
+              <circle cx="110" cy="110" r="21" stroke="#34d399" stroke-width="4.5" stroke-dasharray="105 35" stroke-linecap="round"/>
+              <circle cx="110" cy="110" r="14" stroke="#f59e0b" stroke-width="4.5" stroke-dasharray="70 25" stroke-linecap="round"/>
+              <circle cx="110" cy="110" r="3" fill="#ffffff"/>
+            </svg>`,
+
+          airpodsPro: `
+            <svg class="w-44 h-44 sm:w-48 sm:h-48 drop-shadow-[0_20px_30px_rgba(41,151,255,0.22)]" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="podWhite" x1="50" y1="35" x2="170" y2="185" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="65%" stop-color="#e4e4e7"/>
+                  <stop offset="100%" stop-color="#a1a1aa"/>
+                </linearGradient>
+              </defs>
+              <circle cx="110" cy="115" r="72" fill="#2997ff" fill-opacity="0.1"/>
+              <!-- Estojo MagSafe Aberto -->
+              <rect x="52" y="84" width="116" height="92" rx="28" fill="url(#podWhite)" stroke="#d4d4d8" stroke-width="2"/>
+              <path d="M52 108H168" stroke="#a1a1aa" stroke-width="1.5"/>
+              <!-- LED de Status -->
+              <circle cx="110" cy="126" r="3.5" fill="#34d399"/>
+              <!-- Fone Esquerdo -->
+              <rect x="74" y="42" width="24" height="32" rx="12" fill="url(#podWhite)" stroke="#cbd5e1" stroke-width="1.5"/>
+              <rect x="81" y="66" width="10" height="36" rx="5" fill="url(#podWhite)"/>
+              <ellipse cx="72" cy="56" rx="6" ry="9" fill="#d4d4d8"/>
+              <!-- Fone Direito -->
+              <rect x="122" y="42" width="24" height="32" rx="12" fill="url(#podWhite)" stroke="#cbd5e1" stroke-width="1.5"/>
+              <rect x="129" y="66" width="10" height="36" rx="5" fill="url(#podWhite)"/>
+              <ellipse cx="148" cy="56" rx="6" ry="9" fill="#d4d4d8"/>
+              <!-- Ondas Espaciais -->
+              <path d="M40 62C34 72 34 86 40 96" stroke="#2997ff" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M180 62C186 72 186 86 180 96" stroke="#2997ff" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>`,
+
+          iphoneSeminovo: `
+            <svg class="w-44 h-44 sm:w-48 sm:h-48 drop-shadow-[0_22px_32px_rgba(52,211,153,0.22)]" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="semiBody" x1="56" y1="20" x2="164" y2="200" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#272a34"/>
+                  <stop offset="100%" stop-color="#0d0f14"/>
+                </linearGradient>
+              </defs>
+              <circle cx="110" cy="110" r="76" fill="#34d399" fill-opacity="0.1"/>
+              <rect x="58" y="20" width="104" height="180" rx="23" fill="url(#semiBody)" stroke="#34d399" stroke-opacity="0.65" stroke-width="2.6"/>
+              <rect x="68" y="30" width="50" height="52" rx="14" fill="#13161d" stroke="#34d399" stroke-opacity="0.35" stroke-width="1.4"/>
+              <circle cx="83" cy="45" r="9.5" fill="#090c10" stroke="#34d399" stroke-width="1.6"/>
+              <circle cx="83" cy="67" r="9.5" fill="#090c10" stroke="#34d399" stroke-width="1.6"/>
+              <circle cx="104" cy="56" r="9.5" fill="#090c10" stroke="#34d399" stroke-width="1.6"/>
+              <!-- Selo de Certificação Técnica -->
+              <circle cx="110" cy="126" r="24" fill="#34d399" fill-opacity="0.14" stroke="#34d399" stroke-width="2"/>
+              <path d="M100 126L107 133L121 119" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>`
+        };
+        return illustrations[type] || illustrations.iphonePro;
+      }
+
+      /* -------------------------------------------------------------------
+         5. PALCO 3D INTERATIVO DO HERO (MOUSE + TOUCH TILT + SWITCHER)
+         ------------------------------------------------------------------- */
+      const heroStage = document.getElementById('hero-3d-stage');
+      const heroGlare = document.getElementById('hero-glare');
+      const stageIllustrationEl = document.getElementById('stage-illustration');
+
+      function applyStageTilt(clientX, clientY) {
+        const rect = heroStage.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * -9;
+        const rotateY = ((x - centerX) / centerX) * 9;
+
+        heroStage.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+        heroGlare.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
+        heroGlare.style.setProperty('--my', `${(y / rect.height) * 100}%`);
+        heroGlare.style.opacity = '1';
+      }
+
+      function resetStageTilt() {
+        heroStage.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        heroGlare.style.opacity = '0';
+      }
+
+      heroStage.addEventListener('mousemove', (e) => applyStageTilt(e.clientX, e.clientY));
+      heroStage.addEventListener('mouseleave', resetStageTilt);
+      heroStage.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          applyStageTilt(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      heroStage.addEventListener('touchend', resetStageTilt);
+
+      const stageItems = [
+        {
+          badge: 'Novo • Lacrado',
+          category: 'Linha Pro Titanium',
+          title: 'iPhone 16 Pro Max',
+          spec: '256GB • Lacrado',
+          desc: 'Acabamento em titânio aeroespacial, chip A18 Pro, 1 ano de garantia mundial Apple e Nota Fiscal no seu nome.',
+          illustration: 'iphonePro',
+          waText: 'Olá iStore Rp! Tenho interesse no iPhone 16 Pro Max 256GB Novo Lacrado.'
+        },
+        {
+          badge: 'Pronta Entrega • Lacrado',
+          category: 'Performance Extrema',
+          title: 'MacBook Pro M4 Pro',
+          spec: '24GB RAM • 512GB',
+          desc: 'Chip Apple M4 Pro de última geração, tela Liquid Retina XDR, lacrado com 1 ano de garantia Apple e Nota Fiscal nominal.',
+          illustration: 'macbookPro',
+          waText: 'Olá iStore Rp! Gostaria de consultar o MACBOOK PRO M4 PRO 512GB/24GB RAM Novo Lacrado.'
+        },
+        {
+          badge: 'Linha Completa • Originais',
+          category: 'Wearables & Áudio',
+          title: 'Apple Watch & AirPods',
+          spec: 'Originais • Lacrados',
+          desc: 'Apple Watch Series 10, Ultra 2 e AirPods Pro 2ª Geração originais lacrados para o seu dia a dia.',
+          illustration: 'appleWatch',
+          waText: 'Olá iStore Rp! Gostaria de ver os modelos de Apple Watch e AirPods disponíveis.'
+        }
+      ];
+
+      // Renderiza ilustração inicial do Hero
+      if (stageIllustrationEl) {
+        stageIllustrationEl.innerHTML = getProductIllustrationSVG(stageItems[0].illustration);
+      }
+
+      document.querySelectorAll('.stage-switch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.stage);
+          const item = stageItems[idx];
+          if (!item) return;
+
+          document.querySelectorAll('.stage-switch-btn').forEach(b => {
+            b.className = 'stage-switch-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition-all';
+          });
+          btn.className = 'stage-switch-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-black transition-all';
+
+          stageIllustrationEl.style.opacity = '0.2';
+          stageIllustrationEl.style.transform = 'scale(0.92)';
+          setTimeout(() => {
+            document.getElementById('stage-badge').textContent = item.badge;
+            document.getElementById('stage-category').textContent = item.category;
+            document.getElementById('stage-title').textContent = item.title;
+            document.getElementById('stage-spec').textContent = item.spec;
+            document.getElementById('stage-desc').textContent = item.desc;
+            stageIllustrationEl.innerHTML = getProductIllustrationSVG(item.illustration);
+            document.getElementById('stage-cta').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(item.waText)}`;
+            stageIllustrationEl.style.opacity = '1';
+            stageIllustrationEl.style.transform = 'scale(1)';
+          }, 160);
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         6. BASE DE PRODUTOS (4 DESTAQUES NO CARROSSEL + CATÁLOGO COMPLETO)
+         ------------------------------------------------------------------- */
+      const productsData = [
+        {
+          id: 1,
+          featured: true,
+          category: 'macbooks',
+          badge: 'Destaque • Novo Lacrado',
+          badgeStyle: 'bg-sapphire/20 text-sapphire border-sapphire/30',
+          title: 'MACBOOK PRO M4 PRO 512GB / 24GB RAM',
+          subtitle: 'Chip M4 Pro • Tela Liquid Retina XDR • 1 Ano Garantia Apple',
+          illustration: 'macbookPro'
+        },
+        {
+          id: 2,
+          featured: true,
+          category: 'iphones',
+          badge: 'Destaque • Novo Lacrado',
+          badgeStyle: 'bg-sapphire/20 text-sapphire border-sapphire/30',
+          title: 'iPHONE 16 128GB NOVO LACRADO',
+          subtitle: 'Chip A18 • Controle da Câmera • Garantia Mundial Apple',
+          illustration: 'iphoneStandard'
+        },
+        {
+          id: 3,
+          featured: true,
+          category: 'iphones',
+          badge: 'Destaque • Flagship Titanium',
+          badgeStyle: 'bg-titanium/20 text-titanium border-titanium/30',
+          title: 'iPHONE 16 PRO MAX 256GB TITANIUM',
+          subtitle: 'Tela 6.9" Super Retina XDR • 4K 120fps • Nota Fiscal Nominal',
+          illustration: 'iphonePro'
+        },
+        {
+          id: 4,
+          featured: true,
+          category: 'seminovos',
+          badge: 'Destaque • Seminovo Certificado',
+          badgeStyle: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+          title: 'iPHONE 15 PRO MAX 256GB SEMINOVO',
+          subtitle: 'Revisado em 35 itens • Saúde de bateria selecionada • Garantia',
+          illustration: 'iphoneSeminovo'
+        },
+        {
+          id: 5,
+          featured: false,
+          category: 'iphones',
+          badge: 'Novo Lacrado • 1 Ano Apple',
+          badgeStyle: 'bg-titanium/20 text-titanium border-titanium/30',
+          title: 'iPHONE 16 PRO 128GB / 256GB TITANIUM',
+          subtitle: 'Chip A18 Pro • Acabamento em Titânio • Nota Fiscal no seu nome',
+          illustration: 'iphonePro'
+        },
+        {
+          id: 6,
+          featured: false,
+          category: 'macbooks',
+          badge: 'Novo Lacrado • 1 Ano Apple',
+          badgeStyle: 'bg-sapphire/20 text-sapphire border-sapphire/30',
+          title: 'MACBOOK AIR M3 13" / 15" LACRADO',
+          subtitle: 'Design ultrafino em alumínio • Bateria até 18h • NF Nominal',
+          illustration: 'macbookPro'
+        },
+        {
+          id: 7,
+          featured: false,
+          category: 'seminovos',
+          badge: 'Seminovo Certificado • Garantia',
+          badgeStyle: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+          title: 'iPHONE 14 PRO / 14 PRO MAX SEMINOVO',
+          subtitle: 'Dynamic Island • Câmera 48MP • Procedência e Garantia iStore Rp',
+          illustration: 'iphoneSeminovo'
+        },
+        {
+          id: 8,
+          featured: false,
+          category: 'acessorios',
+          badge: 'Novo Lacrado • Original Apple',
+          badgeStyle: 'bg-sapphire/20 text-sapphire border-sapphire/30',
+          title: 'APPLE WATCH SERIES 10 GPS 46MM',
+          subtitle: 'Design ultrafino • Monitoramento avançado • 1 Ano Garantia',
+          illustration: 'appleWatch'
+        },
+        {
+          id: 9,
+          featured: false,
+          category: 'acessorios',
+          badge: 'Novo Lacrado • USB-C',
+          badgeStyle: 'bg-titanium/20 text-titanium border-titanium/30',
+          title: 'AIRPODS PRO 2ª GERAÇÃO MAGSAFE',
+          subtitle: 'Cancelamento Ativo de Ruído 2x • Áudio Espacial Personalizado',
+          illustration: 'airpodsPro'
+        }
+      ];
+
+      function buildProductCardHTML(item, isCarousel = false) {
+        const waMsg = encodeURIComponent(`Olá iStore Rp! Vi no site o aparelho *${item.title}* e gostaria de consultar valores e condições de pagamento.`);
+        return `
+          <article class="glass-card-3d rounded-[28px] p-5 h-full flex flex-col justify-between group">
+            <div>
+              <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-b from-[#151822] via-[#0c0e14] to-[#07080b] mb-4 border border-white/10 flex items-center justify-center">
+                <div class="transform group-hover:scale-110 group-hover:-translate-y-1 transition-transform duration-500">
+                  ${getProductIllustrationSVG(item.illustration)}
+                </div>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-semibold border backdrop-blur-md ${item.badgeStyle}">
+                  ${item.badge}
+                </span>
+                ${isCarousel ? '<span class="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-md bg-black/60 border border-white/10 text-[10px] font-mono text-titanium">Destaque</span>' : ''}
+              </div>
+
+              <h3 class="font-display text-base sm:text-lg font-bold text-white leading-snug group-hover:text-titanium transition-colors">
+                ${item.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                ${item.subtitle}
+              </p>
+            </div>
+
+            <div class="pt-5 mt-5 border-t border-white/10 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between text-[11px] text-zinc-400">
+                <span class="flex items-center gap-1 text-zinc-300">
+                  <svg class="w-3.5 h-3.5 text-titanium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                  Nota Fiscal no seu nome
+                </span>
+                <span class="text-sapphire font-medium">Pronta Entrega</span>
+              </div>
+
+              <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}" target="_blank" rel="noopener noreferrer"
+                 class="w-full py-3.5 px-4 rounded-xl bg-white/10 hover:bg-sapphire text-white font-semibold text-xs sm:text-sm border border-white/10 hover:border-sapphire transition-all flex items-center justify-center gap-2">
+                <span>Consultar no WhatsApp</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+        `;
+      }
+
+      /* -------------------------------------------------------------------
+         7. CARROSSEL AUTOMÁTICO RÁPIDO (4 DESTAQUES)
+         ------------------------------------------------------------------- */
+      const featuredItems = productsData.filter(p => p.featured);
+      const prodTrack = document.getElementById('product-carousel-track');
+      const prodDots = document.getElementById('product-dots');
+      const prodWrapper = document.getElementById('product-carousel-wrapper');
+      const autoplayStatusEl = document.getElementById('carousel-autoplay-status');
+
+      let currentProdIndex = 0;
+      let prodAutoplayInterval = null;
+      let isProdPaused = false;
+
+      function getVisibleCardsCount() {
+        if (window.innerWidth >= 1024) return 3;
+        if (window.innerWidth >= 640) return 2;
+        return 1;
+      }
+
+      function renderFeaturedCarousel() {
+        const perView = getVisibleCardsCount();
+        const maxIndex = Math.max(0, featuredItems.length - perView);
+        if (currentProdIndex > maxIndex) currentProdIndex = 0;
+
+        prodTrack.innerHTML = featuredItems.map(item => `
+          <div class="shrink-0 px-2.5" style="width: ${100 / perView}%;">
+            ${buildProductCardHTML(item, true)}
+          </div>
+        `).join('');
+
+        const totalSteps = maxIndex + 1;
+        prodDots.innerHTML = Array.from({ length: totalSteps }).map((_, i) => `
+          <button type="button" aria-label="Ir para destaque ${i + 1}" data-dot="${i}"
+                  class="h-2 rounded-full transition-all duration-300 ${i === currentProdIndex ? 'w-8 bg-sapphire' : 'w-2 bg-white/25 hover:bg-white/50'}">
+          </button>
+        `).join('');
+
+        prodDots.querySelectorAll('button').forEach(dot => {
+          dot.addEventListener('click', () => {
+            currentProdIndex = Number(dot.dataset.dot);
+            updateProductCarouselPosition();
+          });
+        });
+
+        updateProductCarouselPosition();
+      }
+
+      function updateProductCarouselPosition() {
+        const perView = getVisibleCardsCount();
+        const maxIndex = Math.max(0, featuredItems.length - perView);
+        if (currentProdIndex > maxIndex) currentProdIndex = 0;
+        if (currentProdIndex < 0) currentProdIndex = maxIndex;
+
+        const offsetPercent = currentProdIndex * (100 / perView);
+        prodTrack.style.transform = `translateX(-${offsetPercent}%)`;
+
+        prodDots.querySelectorAll('button').forEach((dot, idx) => {
+          dot.className = `h-2 rounded-full transition-all duration-300 ${idx === currentProdIndex ? 'w-8 bg-sapphire' : 'w-2 bg-white/25 hover:bg-white/50'}`;
+        });
+      }
+
+      function nextProductSlide() {
+        const perView = getVisibleCardsCount();
+        const maxIndex = Math.max(0, featuredItems.length - perView);
+        currentProdIndex = currentProdIndex >= maxIndex ? 0 : currentProdIndex + 1;
+        updateProductCarouselPosition();
+      }
+
+      function prevProductSlide() {
+        const perView = getVisibleCardsCount();
+        const maxIndex = Math.max(0, featuredItems.length - perView);
+        currentProdIndex = currentProdIndex <= 0 ? maxIndex : currentProdIndex - 1;
+        updateProductCarouselPosition();
+      }
+
+      function startProductAutoplay() {
+        clearInterval(prodAutoplayInterval);
+        // Rotação mais ágil (2.5 segundos) conforme solicitado
+        prodAutoplayInterval = setInterval(() => {
+          if (!isProdPaused) nextProductSlide();
+        }, 2500);
+      }
+
+      prodWrapper.addEventListener('mouseenter', () => {
+        isProdPaused = true;
+        if (autoplayStatusEl) autoplayStatusEl.textContent = 'Pausado';
+      });
+      prodWrapper.addEventListener('mouseleave', () => {
+        isProdPaused = false;
+        if (autoplayStatusEl) autoplayStatusEl.textContent = 'Carrossel Dinâmico';
+      });
+      prodWrapper.addEventListener('touchstart', () => { isProdPaused = true; }, { passive: true });
+      prodWrapper.addEventListener('touchend', () => {
+        setTimeout(() => { isProdPaused = false; }, 2200);
+      }, { passive: true });
+
+      document.getElementById('prod-next-btn').addEventListener('click', nextProductSlide);
+      document.getElementById('prod-prev-btn').addEventListener('click', prevProductSlide);
+
+      renderFeaturedCarousel();
+      startProductAutoplay();
+
+      /* -------------------------------------------------------------------
+         8. CATÁLOGO COMPLETO EM GRADE COM FILTROS
+         ------------------------------------------------------------------- */
+      const catalogGrid = document.getElementById('full-catalog-grid');
+      let activeCatalogFilter = 'todos';
+
+      function renderFullCatalog() {
+        const items = activeCatalogFilter === 'todos'
+          ? productsData
+          : productsData.filter(p => p.category === activeCatalogFilter);
+
+        catalogGrid.innerHTML = items.map(item => buildProductCardHTML(item, false)).join('');
+      }
+
+      document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCatalogFilter = btn.dataset.filter;
+
+          document.querySelectorAll('.cat-filter-btn').forEach(b => {
+            b.className = 'cat-filter-btn shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-zinc-300 hover:bg-white/10 border border-white/10 transition-all';
+          });
+          btn.className = 'cat-filter-btn shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-black transition-all';
+
+          renderFullCatalog();
+        });
+      });
+
+      renderFullCatalog();
+
+      /* -------------------------------------------------------------------
+         9. CARROSSEL AUTOMÁTICO DE AVALIAÇÕES REAIS DO GOOGLE (5,0 ★)
+         ------------------------------------------------------------------- */
+      const realGoogleReviews = [
+        {
+          author: 'Sandra.d Tercariol',
+          initials: 'ST',
+          time: 'Avaliação verificada no Google',
+          text: '“Ótimos produtos, preço justo e muitas opções de pagamento.”'
+        },
+        {
+          author: 'Pollyana Goissis',
+          initials: 'PG',
+          time: 'Avaliação verificada no Google',
+          text: '“Uma loja excelente ambiente , atendentes muito simpático e prestativos.”'
+        },
+        {
+          author: 'Gustavo vaz eduardo',
+          initials: 'GV',
+          time: 'Avaliação verificada no Google',
+          text: '“Total atenção e celular ótimo estado e produto!”'
+        }
+      ];
+
+      const revTrack = document.getElementById('reviews-carousel-track');
+      const revDots = document.getElementById('reviews-dots');
+      const revWrapper = document.getElementById('reviews-carousel-wrapper');
+      let currentRevIndex = 0;
+      let isRevPaused = false;
+
+      function renderReviewsCarousel() {
+        const perView = getVisibleCardsCount();
+        const maxIndex = Math.max(0, realGoogleReviews.length - perView);
+        if (currentRevIndex > maxIndex) currentRevIndex = 0;
+
+        revTrack.innerHTML = realGoogleReviews.map(rev => `
+          <div class="shrink-0 px-2.5" style="width: ${100 / perView}%;">
+            <div class="glass-card-3d rounded-[28px] p-6 sm:p-7 h-full flex flex-col justify-between space-y-6">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1 text-amber-400">
+                    ${Array(5).fill('<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>').join('')}
+                  </div>
+                  <span class="text-[11px] text-zinc-500 font-medium">Google 5.0</span>
+                </div>
+
+                <p class="text-base sm:text-lg text-zinc-100 font-normal leading-relaxed">
+                  ${rev.text}
+                </p>
+              </div>
+
+              <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-titanium/30 to-sapphire/30 border border-white/15 flex items-center justify-center font-display font-bold text-xs text-white">
+                  ${rev.initials}
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-white">${rev.author}</p>
+                  <p class="text-xs text-zinc-400">${rev.time}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        const totalSteps = maxIndex + 1;
+        revDots.innerHTML = Array.from({ length: totalSteps }).map((_, i) => `
+          <button type="button" aria-label="Depoimento ${i + 1}" data-rdot="${i}"
+                  class="h-2 rounded-full transition-all duration-300 ${i === currentRevIndex ? 'w-7 bg-titanium' : 'w-2 bg-white/25'}">
+          </button>
+        `).join('');
+
+        revDots.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentRevIndex = Number(btn.dataset.rdot);
+            updateReviewsPosition();
+          });
+        });
+
+        updateReviewsPosition();
+      }
+
+      function updateReviewsPosition() {
+        const perView = getVisibleCardsCount();
+        const maxIndex = Math.max(0, realGoogleReviews.length - perView);
+        if (currentRevIndex > maxIndex) currentRevIndex = 0;
+        if (currentRevIndex < 0) currentRevIndex = maxIndex;
+
+        revTrack.style.transform = `translateX(-${currentRevIndex * (100 / perView)}%)`;
+        revDots.querySelectorAll('button').forEach((dot, idx) => {
+          dot.className = `h-2 rounded-full transition-all duration-300 ${idx === currentRevIndex ? 'w-7 bg-titanium' : 'w-2 bg-white/25'}`;
+        });
+      }
+
+      function nextReviewSlide() {
+        const perView = getVisibleCardsCount();
+        const maxIndex = Math.max(0, realGoogleReviews.length - perView);
+        currentRevIndex = currentRevIndex >= maxIndex ? 0 : currentRevIndex + 1;
+        updateReviewsPosition();
+      }
+
+      function prevReviewSlide() {
+        const perView = getVisibleCardsCount();
+        const maxIndex = Math.max(0, realGoogleReviews.length - perView);
+        currentRevIndex = currentRevIndex <= 0 ? maxIndex : currentRevIndex - 1;
+        updateReviewsPosition();
+      }
+
+      document.getElementById('rev-next-btn').addEventListener('click', nextReviewSlide);
+      document.getElementById('rev-prev-btn').addEventListener('click', prevReviewSlide);
+
+      revWrapper.addEventListener('mouseenter', () => { isRevPaused = true; });
+      revWrapper.addEventListener('mouseleave', () => { isRevPaused = false; });
+
+      renderReviewsCarousel();
+      setInterval(() => {
+        if (!isRevPaused) nextReviewSlide();
+      }, 4800);
+
+      // Reajuste responsivo unificado
+      let resizeTimeout;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+          renderFeaturedCarousel();
+          renderReviewsCarousel();
+        }, 180);
+      });
+
+      /* -------------------------------------------------------------------
+         10. ANIMAÇÕES DE REVELAÇÃO SUAVE NO SCROLL (INTERSECTION OBSERVER)
+         ------------------------------------------------------------------- */
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal-up').forEach(el => revealObserver.observe(el));
+    });
+  </script>
+</body>
+</html>
